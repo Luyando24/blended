@@ -7,6 +7,7 @@ import { Filter, SlidersHorizontal } from 'lucide-react';
 const Shop = () => {
   const [products, setProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [selectedTag, setSelectedTag] = useState('all');
   const [maxPrice, setMaxPrice] = useState(60);
   const [sortBy, setSortBy] = useState('default');
@@ -63,10 +64,22 @@ const Shop = () => {
           <LoadingSpinner size="lg" />
         </div>
       ) : (
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
-          
-          {/* Sidebar Controls */}
-          <aside className="bg-white p-6 border border-brand-charcoal/5 rounded-2xl shadow-sm text-left lg:sticky lg:top-24 space-y-6">
+        <>
+          {/* Mobile Filter Toggle */}
+          <div className="lg:hidden mb-6">
+            <button 
+              onClick={() => setIsFilterOpen(!isFilterOpen)}
+              className="w-full flex items-center justify-center gap-2 bg-brand-charcoal text-white hover:bg-brand-green-600 transition-colors py-3.5 rounded-xl font-bold shadow-sm"
+            >
+              <Filter className="h-4 w-4" />
+              {isFilterOpen ? 'Hide Filters' : 'Show Filters & Sort'}
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 items-start">
+            
+            {/* Sidebar Controls */}
+            <aside className={`bg-white p-6 border border-brand-charcoal/5 rounded-2xl shadow-sm text-left lg:sticky lg:top-24 space-y-6 ${isFilterOpen ? 'block mb-4' : 'hidden lg:block'}`}>
             <div className="flex items-center gap-2 border-b border-brand-charcoal/5 pb-3">
               <SlidersHorizontal className="h-5 w-5 text-brand-green-600" />
               <h3 className="font-bold text-brand-charcoal text-lg">Filters</h3>
@@ -156,6 +169,7 @@ const Shop = () => {
           </div>
 
         </div>
+        </>
       )}
     </div>
   );
